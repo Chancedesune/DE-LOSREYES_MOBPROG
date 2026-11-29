@@ -1,6 +1,8 @@
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:delosreyes_mobprog/constant.dart';
 import 'package:delosreyes_mobprog/screens/newsfeed_screen.dart';
+import 'package:delosreyes_mobprog/screens/notification_screen.dart';
 import 'package:delosreyes_mobprog/widget/custom_text.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,6 +17,14 @@ class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
 
+  final List<String> _pageTitles = [
+    'Genshi-book',
+    'Notifications',
+    'Friends',
+    'Marketplace',
+    'Profile',
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -22,32 +32,55 @@ class _HomeScreenState extends State<HomeScreen> {
         shadowColor: fbTextColorWhite,
         elevation: 2,
         title: CustomText(
-          text: 'Facebook',
+          text: _pageTitles[_selectedIndex],
           fontSize: ScreenUtil().setSp(25),
           color: fbPrimary,
           fontFamily: 'Klavika',
           fontWeight: FontWeight(700),
         ),
       ),
+
       body: PageView(
         controller: _pageController,
-        children: const <Widget>[NewsfeedScreen()],
+        children: const <Widget>[
+          NewsfeedScreen(),
+          NotificationScreen(),
+          Center(child: Text('Friends')),
+          Center(child: Text('Marketplace')),
+          Center(child: Text('Profile')),
+        ],
         onPageChanged: (page) {
           setState(() {
             _selectedIndex = page;
           });
         },
       ),
+
       bottomNavigationBar: BottomNavigationBar(
         showUnselectedLabels: false,
         showSelectedLabels: false,
+        type: BottomNavigationBarType.fixed,
         onTap: _onTappedBar,
-
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home),
+            label: 'Home',
+          ),
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
-            label: 'Notifcations',
+            label: 'Notifications',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.people),
+            label: 'Friends',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.store),
+            label: 'Marketplace',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: 'Profile',
           ),
         ],
         selectedItemColor: fbPrimary,
@@ -60,6 +93,13 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() {
       _selectedIndex = value;
     });
+
     _pageController.jumpToPage(value);
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
   }
 }

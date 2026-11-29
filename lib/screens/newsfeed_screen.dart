@@ -11,10 +11,46 @@ class NewsfeedScreen extends StatelessWidget {
         NewsfeedCard(
           userName: 'James Renier De los Reyes',
           postContent: 'Wriothesley. #Wriothesley',
-          date: '2 hours ago',
-          numOfLikes: 10,
-          hasImage: true,
           userImage: 'assets/images/images.jpg',
+          postImage: 'assets/images/images.jpg',
+        ),
+        NewsfeedCard(
+          userName: 'Neuvillette',
+          postContent: 'The waters of Fontaine never lie.',
+        ),
+        NewsfeedCard(
+          userName: 'Furina',
+          postContent: 'The show must go on! 🎭',
+          userImage: 'assets/images/furina.jpg',
+          postImage: 'assets/images/furina.jpg',
+        ),
+        NewsfeedCard(
+          userName: 'Siegewinne',
+          postContent: 'Another peaceful day in the Fortress of Meropide.',
+        ),
+        NewsfeedCard(
+          userName: 'Navia',
+          postContent: 'A little sunshine makes everything better! ☀️',
+        ),
+        NewsfeedCard(
+          userName: 'Clorinde',
+          postContent: 'Training never stops.',
+        ),
+        NewsfeedCard(
+          userName: 'Arlecchino',
+          postContent: 'Do not disappoint me.',
+        ),
+        NewsfeedCard(
+          userName: 'Lyney',
+          postContent: 'Ready for another magic trick?',
+        ),
+        NewsfeedCard(
+          userName: 'Lynette',
+          postContent: '...',
+        ),
+        NewsfeedCard(
+          userName: 'Freminet',
+          postContent: 'Just enjoying some quiet time underwater.',
         ),
       ],
     );
