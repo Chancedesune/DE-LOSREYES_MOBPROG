@@ -1,8 +1,8 @@
-
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:delosreyes_mobprog/constant.dart';
 import 'package:delosreyes_mobprog/screens/newsfeed_screen.dart';
 import 'package:delosreyes_mobprog/screens/notification_screen.dart';
+import 'package:delosreyes_mobprog/screens/profile_screen.dart';
 import 'package:delosreyes_mobprog/widget/custom_text.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -21,7 +21,6 @@ class _HomeScreenState extends State<HomeScreen> {
     'Genshi-book',
     'Notifications',
     'Friends',
-    'Marketplace',
     'Profile',
   ];
 
@@ -46,8 +45,7 @@ class _HomeScreenState extends State<HomeScreen> {
           NewsfeedScreen(),
           NotificationScreen(),
           Center(child: Text('Friends')),
-          Center(child: Text('Marketplace')),
-          Center(child: Text('Profile')),
+          ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {
@@ -62,26 +60,13 @@ class _HomeScreenState extends State<HomeScreen> {
         type: BottomNavigationBarType.fixed,
         onTap: _onTappedBar,
         items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Home',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.people),
-            label: 'Friends',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.store),
-            label: 'Marketplace',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: 'Profile',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.people), label: 'Friends'),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
         selectedItemColor: fbPrimary,
         currentIndex: _selectedIndex,

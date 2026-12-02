@@ -1,7 +1,7 @@
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:delosreyes_mobprog/widget/notification_widget.dart';
+import 'package:delosreyes_mobprog/widget/custom_info.dart';
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
@@ -18,126 +18,126 @@ class _NotificationScreenState extends State<NotificationScreen> {
       width: ScreenUtil().screenWidth,
       child: ListView(
         children: [
-          NotificationWidget(
+          CustomInfo(
             description: 'womp womp',
             post: 'WOW',
             name: 'Neuvillette',
           ),
           const Divider(),
 
-          NotificationWidget(
+          CustomInfo(
             description: 'liked your photo.',
             post: 'Your post received a new like.',
             name: 'Furina',
           ),
           const Divider(),
 
-          NotificationWidget(
+          CustomInfo(
             description: 'commented on your post.',
             post: 'Nice picture!',
             name: 'Wriothesley',
           ),
           const Divider(),
 
-          NotificationWidget(
+          CustomInfo(
             description: 'mentioned you in a comment.',
             post: 'You should check this out!',
             name: 'Navia',
           ),
           const Divider(),
 
-          NotificationWidget(
+          CustomInfo(
             description: 'liked your post.',
             post: 'Looking good!',
             name: 'Clorinde',
           ),
           const Divider(),
 
-          NotificationWidget(
+          CustomInfo(
             description: 'shared your post.',
             post: 'Check out this post.',
             name: 'Lyney',
           ),
           const Divider(),
 
-          NotificationWidget(
+          CustomInfo(
             description: 'sent you a friend request.',
             post: 'You have a new friend request.',
             name: 'Lynette',
           ),
           const Divider(),
 
-          NotificationWidget(
+          CustomInfo(
             description: 'reacted to your photo.',
             post: '❤️',
             name: 'Freminet',
           ),
           const Divider(),
 
-          NotificationWidget(
+          CustomInfo(
             description: 'commented on your photo.',
             post: 'Amazing shot!',
             name: 'Arlecchino',
           ),
           const Divider(),
 
-          NotificationWidget(
+          CustomInfo(
             description: 'liked your comment.',
             post: 'Thanks for sharing!',
             name: 'Charlotte',
           ),
           const Divider(),
 
-          NotificationWidget(
+          CustomInfo(
             description: 'mentioned you in a post.',
             post: 'Come join us!',
             name: 'Chiori',
           ),
           const Divider(),
 
-          NotificationWidget(
+          CustomInfo(
             description: 'liked your post.',
             post: 'That looks awesome!',
             name: 'Gaming',
           ),
           const Divider(),
 
-          NotificationWidget(
+          CustomInfo(
             description: 'commented on your post.',
             post: 'Where did you get this?',
             name: 'Xianyun',
           ),
           const Divider(),
 
-          NotificationWidget(
+          CustomInfo(
             description: 'shared a memory with you.',
             post: 'Remember this moment?',
             name: 'Xiao',
           ),
           const Divider(),
 
-          NotificationWidget(
+          CustomInfo(
             description: 'reacted to your comment.',
             post: '😂',
             name: 'Hu Tao',
           ),
           const Divider(),
 
-          NotificationWidget(
+          CustomInfo(
             description: 'liked your photo.',
             post: 'Great work!',
             name: 'Kazuha',
           ),
           const Divider(),
 
-          NotificationWidget(
+          CustomInfo(
             description: 'sent you a friend request.',
             post: 'You have a new friend request.',
             name: 'Yoimiya',
           ),
           const Divider(),
 
-          NotificationWidget(
+          CustomInfo(
             description: 'commented on your post.',
             post: 'See you next time!',
             name: 'Zhongli',

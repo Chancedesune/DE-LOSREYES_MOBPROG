@@ -1,4 +1,4 @@
-import 'package:delosreyes_mobprog/widget/newsfeed_card.dart';
+import 'package:delosreyes_mobprog/widget/post_card.dart';
 import 'package:material_ui/material_ui.dart';
 
 class NewsfeedScreen extends StatelessWidget {
@@ -8,47 +8,47 @@ class NewsfeedScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView(
       children: [
-        NewsfeedCard(
+        PostCard(
           userName: 'James Renier De los Reyes',
           postContent: 'Wriothesley. #Wriothesley',
           userImage: 'assets/images/images.jpg',
           postImage: 'assets/images/images.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Neuvillette',
           postContent: 'The waters of Fontaine never lie.',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Furina',
           postContent: 'The show must go on! 🎭',
           userImage: 'assets/images/furina.jpg',
           postImage: 'assets/images/furina.jpg',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Siegewinne',
           postContent: 'Another peaceful day in the Fortress of Meropide.',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Navia',
           postContent: 'A little sunshine makes everything better! ☀️',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Clorinde',
           postContent: 'Training never stops.',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Arlecchino',
           postContent: 'Do not disappoint me.',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Lyney',
           postContent: 'Ready for another magic trick?',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Lynette',
           postContent: '...',
         ),
-        NewsfeedCard(
+        PostCard(
           userName: 'Freminet',
           postContent: 'Just enjoying some quiet time underwater.',
         ),
