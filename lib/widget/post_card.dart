@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:delosreyes_mobprog/widget/post_image.dart';
 import 'package:delosreyes_mobprog/widget/user_avatar.dart';
 import 'package:delosreyes_mobprog/widget/post_action.dart';
+import 'package:delosreyes_mobprog/screens/detail_screen.dart';
 
 class PostCard extends StatefulWidget {
   final String userName;
@@ -35,6 +36,22 @@ class _PostCardState extends State<PostCard> {
     });
   }
 
+  void openPostDetails() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => DetailScreen(
+          userName: widget.userName,
+          postContent: widget.postContent,
+          date: 'Just now',
+          numOfLikes: numOfLikes,
+          imageUrl: widget.postImage ?? '',
+          profileImageUrl: widget.userImage ?? '',
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final screenUtilSp = ScreenUtil().setSp(10);
@@ -47,53 +64,62 @@ class _PostCardState extends State<PostCard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                UserAvatar(imagePath: widget.userImage),
-                SizedBox(width: screenUtilWidth),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CustomText(
-                      text: widget.userName,
-                      fontSize: ScreenUtil().setSp(15),
-                      color: Colors.black,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    Row(
-                      children: [
-                        CustomText(
-                          text: 'Just now',
-                          fontSize: ScreenUtil().setSp(12),
-                          color: Colors.grey,
-                        ),
-                        SizedBox(width: ScreenUtil().setWidth(3)),
-                        Icon(
-                          Icons.public,
-                          color: Colors.grey,
-                          size: ScreenUtil().setSp(15),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                const Spacer(),
-                const Icon(Icons.more_horiz),
-              ],
+            InkWell(
+              onTap: openPostDetails,
+              child: Row(
+                children: [
+                  UserAvatar(imagePath: widget.userImage),
+                  SizedBox(width: screenUtilWidth),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CustomText(
+                        text: widget.userName,
+                        fontSize: ScreenUtil().setSp(15),
+                        color: Colors.black,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      Row(
+                        children: [
+                          CustomText(
+                            text: 'Just now',
+                            fontSize: ScreenUtil().setSp(12),
+                            color: Colors.grey,
+                          ),
+                          SizedBox(width: ScreenUtil().setWidth(3)),
+                          Icon(
+                            Icons.public,
+                            color: Colors.grey,
+                            size: ScreenUtil().setSp(15),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  const Spacer(),
+                  const Icon(Icons.more_horiz),
+                ],
+              ),
             ),
 
             SizedBox(height: ScreenUtil().setHeight(5)),
 
-            CustomText(
-              text: widget.postContent,
-              fontSize: ScreenUtil().setSp(12),
-              color: Colors.black,
+            InkWell(
+              onTap: openPostDetails,
+              child: CustomText(
+                text: widget.postContent,
+                fontSize: ScreenUtil().setSp(12),
+                color: Colors.black,
+              ),
             ),
 
             SizedBox(height: ScreenUtil().setHeight(5)),
 
             if (widget.postImage != null)
-              PostImage(imagePath: widget.postImage!),
+              InkWell(
+                onTap: openPostDetails,
+                child: PostImage(imagePath: widget.postImage!),
+              ),
 
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
